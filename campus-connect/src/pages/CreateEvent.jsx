@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { createEvent } from '../api';
 
 const emptyForm = { title: '', club: '', category: 'Tech', date: '', seats: '' };
 
 export default function CreateEvent() {
+  const prefersReducedMotion = useReducedMotion();
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -33,30 +35,64 @@ export default function CreateEvent() {
 
   return (
     <main className='container'>
+      <span className='eyebrow'>Admin Console</span>
       <h1>Create Event</h1>
-      <form className='form' onSubmit={handleSubmit}>
-        <label>Title
-          <input name='title' value={form.title} onChange={handleChange} />
-        </label>
-        <label>Club
-          <input name='club' value={form.club} onChange={handleChange} />
-        </label>
-        <label>Category
-          <select name='category' value={form.category} onChange={handleChange}>
-            <option>Tech</option>
-            <option>Cultural</option>
-            <option>Sports</option>
-          </select>
-        </label>
-        <label>Date
-          <input type='date' name='date' value={form.date} onChange={handleChange} />
-        </label>
-        <label>Seats
-          <input type='number' name='seats' value={form.seats} onChange={handleChange} />
-                  </label>
-        {error && <p role='alert' className='error'>{error}</p>}
-        <button type='submit' disabled={saving}>{saving ? 'Saving...' : 'Create event'}</button>
-      </form>
+      <p className='muted'>Publish a new event to the campus calendar.</p>
+
+      <section className='form-card'>
+        <form className='form' onSubmit={handleSubmit}>
+          <label>
+            Title
+            <input
+              name='title'
+              value={form.title}
+              onChange={handleChange}
+              placeholder='e.g. Annual Design Symposium'
+            />
+          </label>
+          <label>
+            Club
+            <input
+              name='club'
+              value={form.club}
+              onChange={handleChange}
+              placeholder='e.g. Fine Arts Society'
+            />
+          </label>
+          <label>
+            Category
+            <select name='category' value={form.category} onChange={handleChange}>
+              <option>Tech</option>
+              <option>Cultural</option>
+              <option>Sports</option>
+            </select>
+          </label>
+          <label>
+            Date
+            <input type='date' name='date' value={form.date} onChange={handleChange} />
+          </label>
+          <label>
+            Seats
+            <input
+              type='number'
+              name='seats'
+              value={form.seats}
+              onChange={handleChange}
+              placeholder='e.g. 120'
+            />
+          </label>
+          {error && <p role='alert' className='error'>{error}</p>}
+          <motion.button
+            type='submit'
+            className='btn btn-primary'
+            disabled={saving}
+            whileHover={prefersReducedMotion || saving ? undefined : { y: -1 }}
+            whileTap={prefersReducedMotion || saving ? undefined : { scale: 0.98 }}
+          >
+            {saving ? 'Saving...' : 'Create event'}
+          </motion.button>
+        </form>
+      </section>
     </main>
   );
 }
