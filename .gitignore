@@ -1,0 +1,9 @@
+@"
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.env
+predictions.jsonl
+"@ | Out-File -Encoding utf8 .gitignore
