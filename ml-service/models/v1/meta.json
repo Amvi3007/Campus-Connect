@@ -1,0 +1,88 @@
+{
+  "version": "v1",
+  "algorithm": "logistic_regression",
+  "features": [
+    "cgpa",
+    "internships",
+    "projects",
+    "coding_score"
+  ],
+  "metrics": {
+    "accuracy": 0.755,
+    "roc_auc": 0.8323
+  },
+  "trained_at": "2026-12-03T05:33:54+00:00",
+  "n_train": 2000,
+  "sklearn_version": "1.9.1",
+  "baseline": {
+    "features": {
+      "cgpa": {
+        "mean": 7.4842,
+        "std": 0.9997,
+        "edges": [
+          6.63,
+          7.22,
+          7.74,
+          8.33
+        ],
+        "expected": [
+          0.202,
+          0.1995,
+          0.203,
+          0.198,
+          0.1975
+        ]
+      },
+      "internships": {
+        "mean": 1.009,
+        "std": 1.0114,
+        "edges": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "expected": [
+          0.369,
+          0.3585,
+          0.1935,
+          0.079
+        ]
+      },
+      "projects": {
+        "mean": 3.002,
+        "std": 1.7564,
+        "edges": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "expected": [
+          0.2025,
+          0.2125,
+          0.2395,
+          0.1645,
+          0.181
+        ]
+      },
+      "coding_score": {
+        "mean": 54.5981,
+        "std": 15.0072,
+        "edges": [
+          41.7,
+          50.86,
+          58.4,
+          67.4
+        ],
+        "expected": [
+          0.201,
+          0.199,
+          0.201,
+          0.2,
+          0.199
+        ]
+      }
+    },
+    "mean_probability": 0.4795
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "version": "v2",
+  "algorithm": "random_forest",
+  "features": [
+    "cgpa",
+    "internships",
+    "projects",
+    "coding_score"
+  ],
+  "metrics": {
+    "accuracy": 0.8214,
+    "roc_auc": 0.8794
+  },
+  "trained_at": "2026-12-03T05:33:55+00:00",
+  "n_train": 5000,
+  "sklearn_version": "1.9.1",
+  "baseline": {
+    "features": {
+      "cgpa": {
+        "mean": 7.4981,
+        "std": 0.9958,
+        "edges": [
+          6.65,
+          7.25,
+          7.76,
+          8.34
+        ],
+        "expected": [
+          0.2028,
+          0.199,
+          0.1984,
+          0.202,
+          0.1978
+        ]
+      },
+      "internships": {
+        "mean": 0.985,
+        "std": 1.0121,
+        "edges": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "expected": [
+          0.3816,
+          0.3574,
+          0.1824,
+          0.0786
+        ]
+      },
+      "projects": {
+        "mean": 2.99,
+        "std": 1.7243,
+        "edges": [
+          2.0,
+          3.0,
+          4.0
+        ],
+        "expected": [
+          0.4294,
+          0.2208,
+          0.1694,
+          0.1804
+        ]
+      },
+      "coding_score": {
+        "mean": 55.097,
+        "std": 14.9598,
+        "edges": [
+          42.5,
+          51.2,
+          58.7,
+          67.7
+        ],
+        "expected": [
+          0.201,
+          0.1996,
+          0.2002,
+          0.2008,
+          0.1984
+        ]
+      }
+    },
+    "mean_probability": 0.4744
+  }
+}
